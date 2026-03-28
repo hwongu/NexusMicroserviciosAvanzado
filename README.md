@@ -40,14 +40,20 @@ Contiene los directorios de destino donde se unifican todos los artefactos para 
 
 ---
 
-## ⚠️ Reglas de Oro (Para despliegue)
+## ⚠️ Reglas de Oro (Para desarrollo y despliegue)
 
-Para garantizar que el entorno local funcione correctamente, el orden de ejecución es fundamental:
+Para garantizar que el entorno funcione correctamente, el orden de ejecución es fundamental:
 
-1.  **La Base de Datos manda (en desarrollo local):** Los contenedores de bases de datos deben estar encendidos antes de probar los microservicios desde tu IDE.
-2.  **Infraestructura Core Primero:** Si pruebas desde tu IDE, **Eureka** y **Config Server** deben ejecutarse antes que cualquier otro microservicio.
+1.  **La Base de Datos manda:** Los contenedores de bases de datos deben estar encendidos antes de probar los microservicios desde tu IDE.
+2.  **Orden Estricto de Inicio (Ejecución en IDE):** Para probar y depurar los microservicios localmente desde tu entorno de desarrollo (IntelliJ, Eclipse, etc.), es **obligatorio** iniciarlos en la siguiente secuencia para evitar errores de conexión:
+    * 1️⃣ `NexusEurekaServerMs` (Esperar a que levante)
+    * 2️⃣ `NexusConfigServerMs` (Provee las configuraciones)
+    * 3️⃣ `NexusSeguridadMs`
+    * 4️⃣ `NexusCatalogoMs`
+    * 5️⃣ `NexusIngresoMs` (Depende de Catálogo y Seguridad)
+    * 6️⃣ `NexusGatewayMs` (El último en entrar, enruta a todos)
 3.  **Aislamiento de Entornos:** No puedes tener levantada la base de datos de la carpeta `1_DataBase` al mismo tiempo que intentas levantar toda la infraestructura desde `4_Infraestructure` (habrá colisión de puertos).
-4.  **Construcción independiente:** Asegúrate de compilar los 6 proyectos del backend (generando sus respectivos `.jar`) y el frontend antes de intentar el despliegue final.
+4.  **Construcción independiente:** Asegúrate de compilar los 6 proyectos del backend (generando sus respectivos `.jar`) y el frontend antes de intentar el despliegue final con Docker Compose.
 
 ---
 
