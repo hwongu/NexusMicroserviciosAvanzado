@@ -3,12 +3,11 @@ package net.hwongu.nexus.ingreso.be.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Propiedades tipadas para las integraciones remotas del microservicio.
- *
- * <p>Se centralizan las URLs base y rutas HTTP de seguridad y catalogo para
- * mantener la configuracion fuera de la logica de negocio.</p>
+ * Centraliza propiedades de servicios remotos.
  *
  * @author Henry Wong
+ * GitHub @hwongu
+ * https://github.com/hwongu
  */
 @ConfigurationProperties(prefix = "app.remote")
 public class RemoteServiceProperties {
@@ -24,6 +23,13 @@ public class RemoteServiceProperties {
         return catalogo;
     }
 
+    /**
+     * Agrupa rutas remotas del servicio de seguridad.
+     *
+     * @author Henry Wong
+     * GitHub @hwongu
+     * https://github.com/hwongu
+     */
     public static class Seguridad {
 
         private String baseUrl;
@@ -46,6 +52,13 @@ public class RemoteServiceProperties {
         }
     }
 
+    /**
+     * Agrupa rutas remotas del servicio de catalogo.
+     *
+     * @author Henry Wong
+     * GitHub @hwongu
+     * https://github.com/hwongu
+     */
     public static class Catalogo {
 
         private String baseUrl;

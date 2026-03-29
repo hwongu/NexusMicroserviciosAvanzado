@@ -4,6 +4,13 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
 
+/**
+ * Inicia el servidor Eureka.
+ *
+ * @author Henry Wong
+ * GitHub @hwongu
+ * https://github.com/hwongu
+ */
 @EnableEurekaServer
 @SpringBootApplication
 public class NexusEurekaServerMsApplication {
